@@ -1,0 +1,5 @@
+{
+  "name": "TALC Bitik Elementary School",
+  "description": "An adaptive reading platform for struggling learners with user management and admin-approved password recovery.",
+  "requestFramePermissions": ["microphone"]
+}

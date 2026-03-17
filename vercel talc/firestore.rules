@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: students
+    // Fields: firstName, lastName, studentId, currentLevel, totalPoints, role
+    //
+    // Collection: teachers
+    // Fields: firstName, lastName, teacherId, role
+    //
+    // Collection: passages
+    // Fields: title, content, difficultyLevel, questions
+    //
+    // Collection: sessions
+    // Fields: studentId, passageId, comprehensionScore, fluencyScore, accuracyScore, difficultyLevel, timestamp
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // For this demo/prototype with simple credentials, we allow access to the data.
+    // In a production environment, you should enable an Auth provider in the Firebase Console
+    // and use request.auth to secure these paths.
+    
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+
+    match /teachers/{teacherId} {
+      allow read, write: if true;
+    }
+
+    match /passages/{passageId} {
+      allow read, write: if true;
+    }
+
+    match /sessions/{sessionId} {
+      allow read, write: if true;
+    }
+    
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "A student in the reading program",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "middleName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "password": { "type": "string" },
+        "currentLevel": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "role": { "type": "string", "enum": ["student"] }
+      },
+      "required": ["firstName", "lastName", "studentId", "password", "currentLevel", "role"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "A teacher or educator",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "middleName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "password": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher"] }
+      },
+      "required": ["firstName", "lastName", "teacherId", "password", "role"]
+    },
+    "Passage": {
+      "title": "Passage",
+      "description": "A reading passage with comprehension questions",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "difficultyLevel": { "type": "integer" },
+        "questions": { 
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "q": { "type": "string" },
+              "a": { "type": "array", "items": { "type": "string" } },
+              "correct": { "type": "integer" }
+            }
+          }
+        }
+      },
+      "required": ["title", "content", "difficultyLevel", "questions"]
+    },
+    "ReadingSession": {
+      "title": "Reading Session",
+      "description": "A record of a student's reading session",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "passageId": { "type": "string" },
+        "comprehensionScore": { "type": "integer" },
+        "fluencyScore": { "type": "integer" },
+        "accuracyScore": { "type": "integer" },
+        "difficultyLevel": { "type": "integer" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "passageId", "comprehensionScore", "fluencyScore", "accuracyScore", "difficultyLevel", "timestamp"]
+    },
+    "PasswordRequest": {
+      "title": "Password Request",
+      "description": "A request to change a user's password",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userRole": { "type": "string", "enum": ["student", "teacher"] },
+        "newPassword": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "userName": { "type": "string" }
+      },
+      "required": ["userId", "userRole", "newPassword", "status", "timestamp", "userName"]
+    }
+  },
+  "firestore": {
+    "students": {
+      "schema": "Student",
+      "description": "Collection of students"
+    },
+    "teachers": {
+      "schema": "Teacher",
+      "description": "Collection of teachers"
+    },
+    "passages": {
+      "schema": "Passage",
+      "description": "Collection of reading passages"
+    },
+    "sessions": {
+      "schema": "ReadingSession",
+      "description": "Collection of reading session records"
+    },
+    "passwordRequests": {
+      "schema": "PasswordRequest",
+      "description": "Collection of password change requests"
+    }
+  }
+}

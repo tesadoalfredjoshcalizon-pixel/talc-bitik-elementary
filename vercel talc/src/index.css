@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  
+  --color-primary: #006837;
+  --color-secondary: #F9E076;
+  --color-accent: #FFD700;
+  --color-soft-blue: #E6F4EA;
+  --color-deep-blue: #1B5E20;
+}
+
+@layer base {
+  body {
+    @apply bg-[#F7F9FC] text-zinc-900 antialiased;
+  }
+}
+
+.student-card {
+  @apply bg-white rounded-[2.5rem] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.05)] border-4 border-white transition-all hover:scale-[1.02];
+}
+
+.bouncy-button {
+  @apply transition-all active:scale-95 hover:brightness-110;
+}
